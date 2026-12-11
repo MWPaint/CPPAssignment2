@@ -10,6 +10,8 @@ public class PlayerMovement : MonoBehaviour
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
 
+    public AudioClip jumpSound;
+
     private Rigidbody2D rb;
     private float moveInput;
     private bool isGrounded;
@@ -70,6 +72,7 @@ public class PlayerMovement : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocityY = jumpForce;
+        AudioManager.Instance.PlaySound(jumpSound);
     }
 
     void CheckGround()

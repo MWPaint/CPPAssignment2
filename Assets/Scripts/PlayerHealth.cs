@@ -9,6 +9,9 @@ public class PlayerHealth : MonoBehaviour
     public TextMeshProUGUI healthText;
 
     public int currentHealth;
+
+    public AudioClip damageSfx;
+
     private float invincibleTimer;
     private PlayerMovement playerMovement;
 
@@ -48,6 +51,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (invincibleTimer > 0) return;
 
+        AudioManager.Instance.PlaySound(damageSfx);
         playerMovement.Jump();
         currentHealth -= amount;
         invincibleTimer = invincibleTime;

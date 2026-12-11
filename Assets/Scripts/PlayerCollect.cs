@@ -6,6 +6,9 @@ public class PlayerCollect : MonoBehaviour
     public TextMeshProUGUI coinText;
     public int healAmount = 1;
 
+    public AudioClip coinSound;
+    public AudioClip healthSound;
+
     private int coins;
     private PlayerHealth playerHealth;
 
@@ -31,12 +34,14 @@ public class PlayerCollect : MonoBehaviour
     {
         coins++;
         UpdateCoinText();
+        AudioManager.Instance.PlaySound(coinSound);
         Destroy(item);
     }
 
     void CollectHealth(GameObject item)
     {
         playerHealth.Heal(healAmount);
+        AudioManager.Instance.PlaySound(healthSound);
         Destroy(item);
     }
 
