@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 3;
     public float invincibleTime = 1f;
+    public TextMeshProUGUI healthText;
 
-    private int currentHealth;
+    public int currentHealth;
     private float invincibleTimer;
     private PlayerMovement playerMovement;
 
@@ -15,6 +17,7 @@ public class PlayerHealth : MonoBehaviour
     {
         playerMovement = GetComponent<PlayerMovement>();
         currentHealth = maxHealth;
+        UpdateHealthText();
     }
 
     // Update is called once per frame
@@ -48,6 +51,7 @@ public class PlayerHealth : MonoBehaviour
         playerMovement.Jump();
         currentHealth -= amount;
         invincibleTimer = invincibleTime;
+        UpdateHealthText();
 
         if (currentHealth <= 0)
         {
@@ -58,6 +62,21 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void Heal(int amount)
+    {
+        currentHealth += amount;
+
+        if(currentHealth > maxHealth)
+            currentHealth = maxHealth;
+
+        UpdateHealthText();
+    }
+
+    void UpdateHealthText()
+    {
+        healthText.text = currentHealth.ToString();
     }
 
 }
