@@ -67,7 +67,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    void Jump()
+    public void Jump()
     {
         rb.linearVelocityY = jumpForce;
     }
